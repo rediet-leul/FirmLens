@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FirmLens demo</title>
+<meta name="claude:search" content="A demo of FirmLens, a company profile and supplier check tool. Search companies and read draft, unverified research with gaps marked.">
+<style>
+:root{color-scheme:light;--bg:#f3f6f8;--card:#fff;--ink:#142b3a;--soft:#536b7a;--line:#cbd7de;--ok:#0b6b4f;--one:#285d9f;--bad:#a1341f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:20px}
+h1{margin:0;font-size:2rem}h2{font-size:1.15rem;margin:28px 0 8px}
+p{margin:6px 0}small{color:var(--soft)}
+.note{border:2px dashed var(--bad);padding:8px 12px;margin:14px 0;font-size:.9rem}
+input{width:100%;box-sizing:border-box;padding:12px;font:inherit;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink)}
+button{font:inherit;padding:8px 12px;margin:8px 6px 0 0;border:1px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.fact{background:var(--card);border-left:6px solid var(--one);padding:10px 14px;margin:8px 0}
+.confirmed{border-color:var(--ok)}.conflicting{border-color:var(--bad)}
+.fact b{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>FirmLens</h1>
+<p>Company facts you can trace.</p>
+<p class="note">Demo with unverified draft research. Source links have not been checked and some do not work. Do not rely on these facts. No live search or AI is running.</p>
+<input id="q" hidden placeholder="Search a company name" aria-label="Search a company"><button id="go">Search</button>
+<div id="list"></div>
+<div id="out" aria-live="polite"></div>
+</main>
+<script>
+const C=[{"n": "Kadisco Paint and Adhesive Industry S.C.", "al": "Kadisco Asian Paints", "s": "Paints and coatings", "src": "Kadisco company history; Asian Paints annual report 2021-22", "f": [["Established", "1968"], ["Products", "Paints, adhesives, waterproofing products"], ["Parent company", "Asian Paints (acquired 2015)"], ["Leader", "Sujit Joshi, General Manager (2022 report)", "old"], ["Headquarters", "Akaki/Kality, Addis Ababa"]], "g": "employees, founders"}, {"n": "Alema Farms PLC", "al": "Alema Koudijs Feed (related business)", "s": "Poultry and food", "src": "Alema Farms history; IFC disclosure", "f": [["Established", "1993"], ["Products", "Poultry, eggs, feed, vaccines"], ["Founders", "Alemayehu Amdemariam and Lemma Asfaw"], ["Headquarters", "Bishoftu"], ["Employees", "Over 500 permanent (historical)", "old"]], "g": "current shareholders, current leaders"}, {"n": "Sunshine Construction PLC", "al": "Sunshine Investment Group", "s": "Construction and real estate", "src": "Sunshine Investment Group website", "f": [["Established", "1984; PLC in 1993"], ["Activity", "Roads, buildings, real estate"], ["Founder", "Samuel Tafese"], ["Leader", "Abiy Gizaw, General Manager"], ["Employees", "Over 3,000 (construction); 4,131 (listed group businesses)", "scope"]], "g": "exact shareholders"}, {"n": "Kangaroo Shoe Factory PLC", "al": "Kangaroo", "s": "Footwear", "src": "GIZ leather-sector profile (2024)", "f": [["Established", "1982"], ["Products", "Men’s, women’s and athletic shoes, work boots"], ["Employees", "About 420"], ["Exports", "USA, Canada, Italy, African markets"]], "g": "founders, owners, directors"}, {"n": "Bal Ethiopia PLC", "al": "", "s": "Not confirmed", "src": "No source found", "f": [], "g": "company identity. BGI Ethiopia is only a possible alternative; do not treat them as the same company"}, {"n": "MOHA Soft Drinks Industry S.C.", "al": "MOHA", "s": "Beverages", "src": "MOHA website and FAQ; news reports", "f": [["Established", "15 May 1996"], ["Products", "Pepsi, Mirinda, 7UP, Kool water"], ["Ownership", "Historically linked to Mohammed Al-Amoudi and family", "old"], ["Plants", "Eight"], ["Employees", "4,057 (date not stated)", "old"]], "g": "current CEO"}, {"n": "ASER Construction PLC", "al": "ASER", "s": "Construction", "src": "ASER website", "f": [["Established", "2008"], ["Activity", "Roads, bridges, water works, buildings"], ["Leader", "Yemane Abrha, General Manager"], ["Employees", "1,800 permanent plus 8,000 temporary, or 4,900+", "conflict"]], "g": "founders, owners"}, {"n": "Kerchanshe Group", "al": "Kerchanshe Trading", "s": "Coffee and diversified investment", "src": "Kerchanshe website and team page", "f": [["Established", "1990"], ["Activity", "Coffee export, agriculture, manufacturing, logistics"], ["Leader", "Dr. Israel Degefa, Founder and CEO"], ["Operations", "63 coffee washing stations"], ["Employees", "Over 1,900 permanent"]], "g": "exact shareholders"}, {"n": "JERR PLC", "al": "JERR", "s": "Investment and manufacturing", "src": "JERR company profile", "f": [["Established", "2006"], ["Products", "Edible oil, animal feed, bags, steel processing"], ["Capital", "Over ETB 11.4 billion (company claim)"], ["Headquarters", "Addis Ababa"]], "g": "founder names, directors, shareholders, employees"}, {"n": "Buluko Textile Share Company", "al": "Ayka Addis, Ayka Textile", "s": "Textile and garments", "src": "Buluko Textile website", "f": [["Original operation", "Began 2006 as Ayka"], ["Ownership", "Acquired by Oromia Public Enterprise, July 2023"], ["Leader", "Habib Mamo Ahmed, CEO"], ["Employees", "2,000+ now; about 7,500 reported at 2013-14 peak", "scope"]], "g": "Amharic name, registration number"}];
+const $=id=>document.getElementById(id);
+const T={old:"May be outdated",conflict:"Conflicting",scope:"Different scopes"};
+function list(){
+ const q=$("q").value.trim().toLowerCase();
+ const m=q?C.filter(c=>(c.n+" "+c.al).toLowerCase().includes(q)):[];
+ $("list").innerHTML=!q?"":m.map(c=>`<button data-i="${C.indexOf(c)}">${c.n}</button>`).join("")||"<p>Not in the demo. Live profile building is not connected yet.</p>";
+}
+function show(i){
+ const c=C[i];
+ $("out").innerHTML=`<h2>${c.n}</h2><p>${c.s}${c.al?". Also: "+c.al:""}</p>`
+ +c.f.map(f=>`<div class="fact ${f[2]?"conflicting":""}"><b>${f[0]}: ${f[1]}</b><small>${T[f[2]]||"Not yet verified"}. Source named: ${c.src}</small></div>`).join("")
+ +`<h2>Not found or unconfirmed</h2><p>${c.g}</p><button data-check="${i}">Make supplier check</button><div id="sc"></div>`;
+ $("out").scrollIntoView();
+}
+function check(i){
+ const c=C[i],fl=c.f.filter(f=>f[2]).map(f=>f[0]).join(", ")||"none marked";
+ $("sc").innerHTML=`<h2>Supplier check: ${c.n}</h2><div class="fact"><p>Verified facts: none yet</p><p>Look closer at: ${fl}</p><p>Ask the company about: ${c.g}</p><p><small>Draft research. This is not a rating of the business.</small></p></div>`;
+}
+$("q").oninput=()=>{$("out").innerHTML="";list()};
+function search(){
+ const q=$("q").value.trim().toLowerCase();
+ list();
+ const m=C.filter(c=>(c.n+" "+c.al).toLowerCase().includes(q));
+ if(q&&m.length===1){$("list").innerHTML="";show(C.indexOf(m[0]))}
+}
+$("go").onclick=()=>{if($("q").hidden){$("q").hidden=false;$("q").focus()}else search()};
+$("q").onkeydown=e=>{if(e.key==="Enter")search()};
+document.onclick=e=>{const d=e.target.dataset;if(d.i!==undefined)show(+d.i);if(d.check!==undefined)check(+d.check)};
+list();
+</script>
+</body>
+</html>
