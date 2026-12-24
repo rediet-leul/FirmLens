@@ -1,0 +1,6 @@
+{
+  "name": "FirmLens",
+  "description": "Ethiopian company intelligence platform for discovering, researching, and exploring verified businesses operating in or officially registered in Ethiopia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
