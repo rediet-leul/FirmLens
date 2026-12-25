@@ -2,8 +2,6 @@
 
 Ethiopian Company Intelligence Platform
 
-Discover. Understand. Connect.
-
 FirmLens is an Ethiopian Company Intelligence Platform designed to make reliable information about businesses operating in Ethiopia easier to find, understand, and explore.
 
 Finding information about Ethiopian companies often requires searching multiple websites, government publications, news articles, business directories, social media platforms, and job advertisements. Information about company ownership, leadership, operations, and business activities is scattered across different sources.
