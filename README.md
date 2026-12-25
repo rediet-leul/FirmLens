@@ -131,6 +131,30 @@ Our research draws on publicly accessible information from:
 
 -Public social media pages and Telegram channels.
 
+Our initial company research candidates include:
+
+Company                                               Sector
+
+1. Kadisco Paint and Adhesive Industry         Manufacturing
+
+2. Alema Farms                                 Agriculture
+
+3. Sunshine Construction                       Construction
+
+4. Kangaroo Shoe Factory                       Manufacturing
+
+5. BGI Ethiopia                                Beverages
+
+6. MOHA Soft Drinks Industry                   Beverages
+
+7. ASER Construction                           Construction
+
+8. Kerchanshe Group                            Coffee and diversified business
+
+9. JERR PLC                                    Investment and manufacturing
+
+10. Buluko Textile / Ayka Addis                Textiles
+
 Source Verification
 
 Data reliability is one of our main priorities.
