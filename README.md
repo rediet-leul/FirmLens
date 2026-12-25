@@ -323,8 +323,6 @@ Primary Focus	Ethiopian companies and business information
 
 Target Research	Ethiopia's top 100 taxpayers and significant businesses
 
-Built with the vision of making Ethiopian business intelligence accessible to everyone.
-
 # Run and Deploy FirmLens
 
 FirmLens can be run locally for development and testing.
