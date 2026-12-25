@@ -1,0 +1,13 @@
+# FirmLens — Two-Minute Demonstration Video Plan
+
+**Total runtime:** 2:00 (120 seconds)  
+**Tone:** Calm, factual, judge-friendly — show real evidence and real edge cases.
+
+| Time | Segment | Visual / Action | Narration Point |
+| :--- | :--- | :--- | :--- |
+| **0:00 – 0:18** | Problem & Hook | Open FirmLens home view (Curated Traditional 10 tab visible). | "Checking an Ethiopian supplier before signing a contract is hard — and generic AI fills missing facts with guesses. FirmLens shows company facts alongside the exact source, date, and verification status." |
+| **0:18 – 0:42** | Verified & Disputed Profiles | Click **Kadisco Paint**, scroll to **Evidence & sources** (show **Verified** 2015 Asian Paints stake + **Outdated** 2021–22 GM + open `Not found` gaps). Then open **ASER Construction** and highlight the **Disputed** employee count (`4,900+` vs `1,800 + 8,000`). | "Every claim carries its own source URL, publication date, access date, and status. When a company's own site contradicts itself — like ASER's employee count — FirmLens flags it **Disputed** instead of picking a number." |
+| **0:42 – 1:02** | AI Mistake Guardrail | Search **Bal Ethiopia**. Open its profile showing the red **Identity unconfirmed** banner and warning not to conflate with **BGI Ethiopia PLC**. | "During research, AI tools can confuse unfamiliar names with famous ones. We investigated Bal Ethiopia independently, refused to merge it with BGI Ethiopia, and kept it honestly marked **Unverified**." |
+| **1:02 – 1:24** | Alias, Amharic & Dataset Tiers | Search `Ayka Addis` (resolves to **Buluko Textile S.C.**), search `ኢትዮ ቴሌኮም`, and toggle to **Legacy Dataset (27)** showing inherited records honestly labeled **Unverified**. | "Users can search previous names and Amharic script. We kept all 27 legacy companies separate and clearly labeled **Unverified** until audited claim-by-claim." |
+| **1:24 – 1:44** | Live Grounded Research | Run a live lookup for a previously unlisted Ethiopian company (e.g., an Ethiopian manufacturer/importer) or foreign query `BITS Pilani` (cleanly rejected). Highlight real returned citations marked **Unverified** pending human review. | "Unknown Ethiopian companies trigger strictly Google Search-grounded Gemini research. If quota fails or no web citations return, FirmLens blocks the output rather than hallucinating." |
+| **1:44 – 2:00** | Architecture & Close | Briefly show `db/migrations/001_initial_schema.sql` and test suite passing (`npm test`). End on FirmLens logo & URL. | "Backed by safe, idempotent SQL Server migrations, parameterized queries, and automated integrity tests — FirmLens turns messy corporate lookup into transparent, honest diligence." |
