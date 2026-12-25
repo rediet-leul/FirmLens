@@ -746,7 +746,7 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
+    const distDir = path.resolve(__dirname, '..', 'dist');
     app.use(express.static(distDir));
     app.get('*', (req: Request, res: Response) => {
       if (req.path.startsWith('/api/')) {
