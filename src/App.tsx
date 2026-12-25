@@ -344,7 +344,7 @@ export default function App() {
                   Ethiopia Corporate Intelligence Directory
                 </p>
                 <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white text-balance leading-[1.12]">
-                  Discover and understand businesses operating in Ethiopia
+                  Research Ethiopian companies before you apply
                 </h1>
                 <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
                   Search standardized corporate profiles covering identity, Amharic names, ownership, leadership, linked subsidiaries, locations, and recent developments.
