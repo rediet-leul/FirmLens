@@ -23,12 +23,19 @@ In Ethiopia, researching a company can be difficult because there is no single, 
 People often struggle to discover:
 
 -Who founded or owns a company.
+
 -Who manages and leads the organization.
+
 -What industry the company operates in.
+
 -What products or services it provides.
+
 -Where the company operates.
+
 -Whether it has subsidiaries or business relationships.
+
 -What recent activities, expansions, or developments it has announced.
+
 -Where the available information comes from.
 
 This creates challenges for banks assessing businesses, suppliers evaluating potential partners, investors researching opportunities, and individuals seeking reliable company information.
@@ -41,13 +48,21 @@ FirmLens provides a searchable platform where users can discover Ethiopian compa
 Each company profile is designed to organize publicly available information into clear and understandable sections.
 
 Our company profiles focus on:
+
 -Company identification and background.
+
 -Industry and business activities.
+
 -Founders, owners, and shareholders when publicly verified.
+
 -Executive leadership and management.
+
 -Company locations and branches.
+
 -Parent companies, subsidiaries, and business relationships.
+
 -Recent news, announcements, and developments.
+
 -Supporting sources for researched information.
 
 We distinguish between confirmed information, unavailable information, and information that has not been independently verified.
@@ -62,11 +77,17 @@ Search for Ethiopian companies and discover their available business information
 Explore organized company information, including:
 
 -Company overview.
+
 -Industry classification.
+
 -Business activities.
+
 -Ownership and leadership.
+
 -Locations and branches.
+
 -Related companies.
+
 -Recent developments.
 
 3. Source-Based Company Intelligence
@@ -91,14 +112,23 @@ FirmLens uses a source-based research approach to collect and organize publicly 
 Data Sources
 
 Our research draws on publicly accessible information from:
+
 -Ethiopian Ministry of Revenue publications.
+
 -Recognized taxpayer registers.
+
 -Official company websites.
+
 -Ethiopian Trade Registration and Licensing information available through eTrade.
+
 -Ethiopian business directories.
+
 -News articles and business publications.
+
 -Company announcements and annual reports.
+
 -Public job advertisements.
+
 -Public social media pages and Telegram channels.
 
 Source Verification
@@ -108,23 +138,37 @@ Data reliability is one of our main priorities.
 Our research methodology follows these principles:
 
 1.Identify publicly available information about a company.
+
 2.Record the original source URL for each researched fact.
+
 3.Record the publication date when available.
+
 4.Record the research or verification date.
+
 5.Cross-check important information using additional sources where possible.
+
 6.Distinguish verified information from unverified claims.
+
 7.Mark information that cannot be found as Not Found rather than inventing an answer.
+
 We do not assume that an executive position proves company ownership, and we do not present estimates or unverified claims as confirmed facts.
 
 🏢 Company Database
 
 Our initial research focuses on significant Ethiopian businesses, particularly traditional industries such as:
+
 -Manufacturing.
+
 -Construction.
+
 -Import and export.
+
 -Food and beverage production.
+
 -Consumer goods.
+
 -Industrial production.
+
 -Investment and related business sectors.
 
 Our initial database development targets 10 carefully researched company profiles, with a longer-term goal of expanding toward Ethiopia's top 100 taxpayers and other significant businesses.
@@ -138,11 +182,17 @@ Research progress: The number of completed profiles and their verification statu
 AI is an important part of the FirmLens research workflow.
 
 We use AI tools to assist with:
+
 -Discovering relevant company information.
+
 -Understanding English and Amharic business publications.
+
 -Extracting relevant information from research materials.
+
 -Organizing unstructured information into company profiles.
+
 -Identifying missing information.
+
 -Summarizing company activities and developments.
 
 Human Verification
@@ -166,12 +216,19 @@ React	Building the user interface
 TypeScript	Frontend development and type safety
 
 HTML	Web page structure
+
 CSS	Interface styling
+
 MySQL	Relational database management
+
 SQL	Database queries and data retrieval
+
 Vite	Development server and build tooling
+
 Git	Version control
+
 GitHub	Repository hosting and team collaboration
+
 AI tools	Research assistance and information organization
 
 👥 Our Team
@@ -183,10 +240,15 @@ We are a team of four developers working together to build an accessible Ethiopi
 Our technical skills include:
 
 -HTML
+
 -CSS
+
 -TypeScript
+
 -MySQL
+
 -SQL
+
 -Git and GitHub
 
 We combine software development, research, and collaboration to address the challenge of scattered Ethiopian business information.
@@ -196,12 +258,19 @@ We combine software development, research, and collaboration to address the chal
 Our objectives include:
 
 1.Build a searchable database of Ethiopian companies.
+
 2.Create 10 properly researched and source-supported company profiles.
+
 3.Prioritize traditional Ethiopian businesses, including manufacturers, importers, and construction companies.
+
 4.Expand the database toward Ethiopia's top 100 taxpayers and other significant businesses.
+
 5.Develop AI-assisted company research and information organization.
+
 6.Make company information easier to discover and verify.
+
 7.Support research using both English and Amharic sources.
+
 8.Establish a reliable foundation for Ethiopian business intelligence.
 
 🔮 Future Development
@@ -211,13 +280,21 @@ We envision FirmLens growing into a comprehensive Ethiopian business intelligenc
 Potential future improvements include:
 
 -AI-powered company research.
+
 -Company profile generation for previously unlisted businesses.
+
 -Company ownership and subsidiary relationship visualization.
+
 -Advanced company search and filtering.
+
 -Business activity and news tracking.
+
 -Improved English and Amharic search.
+
 -Expanded company database.
+
 -More comprehensive source verification.
+
 -Company relationship mapping and analysis.
 
 🌍 Our Vision
